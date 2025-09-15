@@ -1,0 +1,6 @@
+/** 全局样式 **/
+page {
+  background-color: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+}

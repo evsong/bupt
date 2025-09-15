@@ -1,0 +1,18 @@
+<view class="container">
+  <!-- 1. 虚拟人播放 -->
+  <video class="virtual-human" src="/assets/virtual_human.mp4" autoplay loop muted></video>
+
+  <!-- 2. 对话气泡 -->
+  <view class="speech-bubble" wx:if="{{speechText}}">
+    <text>{{speechText}}</text>
+  </view>
+
+  <!-- 3. 功能浮层 -->
+  <view class="control-panel">
+    <button bindtap="startRecord">🎤 录音</button>
+    <button bindtap="stopRecord">🛑 停止</button>
+    <button bindtap="playVoice">▶ 播放虚拟人</button>
+    <button bindtap="goGame">🎮 小游戏</button>
+    <button bindtap="goStory">📖 方言故事</button>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="container">
+  <text class="title">📖 方言故事</text>
+
+  <image src="/assets/story.jpg" class="story-img"></image>
+  <audio src="/assets/story.mp3" controls></audio>
+</view>

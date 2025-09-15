@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/story/story"
+  ],
+  "window": {
+    "navigationBarTitleText": "方言互动"
+  }
+}

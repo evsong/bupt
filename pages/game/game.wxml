@@ -1,0 +1,9 @@
+<view class="container">
+  <text class="title">🎮 方言问答</text>
+  <text>{{question}}</text>
+
+  <button bindtap="answerA">{{options[0]}}</button>
+  <button bindtap="answerB">{{options[1]}}</button>
+
+  <text class="result">{{result}}</text>
+</view>

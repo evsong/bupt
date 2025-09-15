@@ -1,0 +1,29 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  background-color: #FFF8F0;
+}
+
+.title {
+  font-size: 42rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.story-img {
+  width: 90%;
+  max-width: 700rpx;
+  height: auto;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+  margin-bottom: 20rpx;
+}
+
+audio {
+  width: 90%;
+  max-width: 700rpx;
+  border-radius: 12rpx;
+}
