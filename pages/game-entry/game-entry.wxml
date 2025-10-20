@@ -1,0 +1,23 @@
+<view class="container">
+  <!-- 背景图片 -->
+  <view class="background-container">
+    <view class="game-background" style="background-image: url('/assets/images/游戏.jpg');"></view>
+    <view class="overlay"></view>
+  </view>
+  
+  <!-- 页面内容 -->
+  <view class="content">
+    <!-- 标题区域 -->
+    <view class="title-section">
+      <text class="main-title">方言测评</text>
+      <text class="subtitle">测试你的方言知识</text>
+    </view>
+    
+    <!-- 按钮区域 -->
+    <view class="button-section">
+      <button class="start-button" bindtap="startGame">
+        开始挑战
+      </button>
+    </view>
+  </view>
+</view>

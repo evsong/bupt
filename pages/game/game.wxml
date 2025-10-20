@@ -1,9 +1,208 @@
 <view class="container">
-  <text class="title">🎮 方言问答</text>
-  <text>{{question}}</text>
+  <!-- 游戏标题区域 -->
+  <view class="game-header">
+    <view class="header-top">
+      <text class="game-title">🎮 方言小博士</text>
+      <text class="score">得分: {{score}}</text>
+    </view>
+    <text class="game-subtitle">测试你的方言知识与发音</text>
+    
+    <!-- 游戏模式切换 -->
+    <view class="game-mode-switch">
+      <button 
+        class="mode-btn {{gameMode === 'quiz' ? 'active' : ''}}"
+        bindtap="switchMode" 
+        data-mode="quiz"
+      >
+        知识问答
+      </button>
+      <button 
+        class="mode-btn {{gameMode === 'speech' ? 'active' : ''}}"
+        bindtap="switchMode" 
+        data-mode="speech"
+      >
+        发音测评
+      </button>
+    </view>
+    <!-- 进度条 -->
+    <view class="progress-container">
+      <text class="progress-text">进度: {{currentIndex + 1}}/{{questions.length}}</text>
+      <view class="progress-bar">
+        <view 
+          class="progress-fill"
+          style="width: {{(currentIndex + 1) / questions.length * 100}}"
+        ></view>
+      </view>
+    </view>
+  </view>
 
-  <button bindtap="answerA">{{options[0]}}</button>
-  <button bindtap="answerB">{{options[1]}}</button>
+  <!-- 方言小贴士 -->
+  <view class="dialect-tip">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">方言是地域文化的活化石，每一种方言都承载着独特的历史和故事</text>
+  </view>
 
-  <text class="result">{{result}}</text>
+  <!-- 题目区域 -->
+  <view class="question-section">
+    <!-- 知识问答模式 -->
+    <view wx:if="{{gameMode === 'quiz'}}">
+      <view class="question-number">第 {{currentIndex + 1}} 题</view>
+      <view class="question-box {{answered ? (result.includes('✅') ? 'correct' : 'incorrect') : ''}}">
+        <text class="question-text">{{questions[currentIndex].question}}</text>
+        <!-- 语音提示 -->
+        <button 
+          class="audio-hint-btn" 
+          size="mini" 
+          bindtap="playQuestionAudio"
+        >
+          🔊 听发音
+        </button>
+      </view>
+    </view>
+
+    <!-- 选项区域 -->
+    <view class="options" wx:if="{{gameMode === 'quiz'}}">
+      <block wx:for="{{questions[currentIndex].options}}" wx:key="index">
+        <view 
+          class="option-container"
+          bindtap="answerQuestion"
+          data-index="{{index}}"
+          wx:if="{{!answered}}"
+        >
+          <view 
+            class="option-btn option-{{index}}"
+          >
+            <text class="option-letter">{{['A', 'B'][index]}}.</text>
+            <text>{{item}}</text>
+          </view>
+        </view>
+        <!-- 已回答状态显示 -->
+        <view 
+          class="option-container answered"
+          wx:else
+        >
+          <view 
+            class="option-btn option-{{index}} {{index === selectedIndex ? (isCorrect ? 'selected-correct' : 'selected-incorrect') : ''}}"
+          >
+            <text class="option-letter">{{['A', 'B'][index]}}.</text>
+            <text>{{item}}</text>
+            <!-- 对勾或叉号 -->
+            <text class="option-result" wx:if="{{index === selectedIndex}}">
+              {{isCorrect ? '✓' : '✗'}}
+            </text>
+            <!-- 正确答案提示 -->
+            <text class="correct-hint" wx:if="{{!isCorrect && index === questions[currentIndex].correct}}">
+              ✅ 正确答案
+            </text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 发音测评模式 -->
+    <view wx:else>
+      <view class="question-number">测评 {{currentIndex + 1}}/{{speechQuestions.length}}</view>
+      <view class="question-box">
+        <text class="question-text">请用方言朗读：</text>
+        <text class="dialect-phrase">{{speechQuestions[currentIndex].phrase}}</text>
+        
+        <!-- 参考发音 -->
+        <button 
+          class="audio-hint-btn" 
+          size="mini" 
+          bindtap="playReferenceAudio"
+        >
+          🔊 听参考发音
+        </button>
+      </view>
+
+      <!-- 录音区域 -->
+      <view class="recording-section">
+        <button 
+          class="record-btn {{isRecording ? 'recording' : ''}}"
+          bindtap="toggleSpeechRecording"
+          disabled="{{isEvaluating}}">
+          {{isRecording ? '🛑 停止录音' : '🎤 开始录音'}}
+        </button>
+        
+        <text class="recording-tip" wx:if="{{isRecording}}">请用方言朗读上面的短语...</text>
+        
+        <!-- 测评结果 -->
+        <view class="evaluation-result" wx:if="{{showEvaluationResult}}">
+          <text class="result-title">发音评分：{{evaluationScore}}分</text>
+          <text class="result-detail">{{evaluationFeedback}}</text>
+          <text class="standard-pronunciation">标准发音：{{speechQuestions[currentIndex].standardPronunciation}}</text>
+        </view>
+        
+        <!-- 正在测评提示 -->
+        <view class="evaluating-indicator" wx:if="{{isEvaluating}}">
+          <text>🎵 正在分析你的发音...</text>
+          <view class="loading-dots">
+            <text>.</text>
+            <text>.</text>
+            <text>.</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 答题结果反馈 -->
+  <view class="feedback-section" wx:if="{{answered}}">
+    <text class="result {{result.includes('✅') ? 'correct' : 'incorrect'}}">{{result}}</text>
+    <!-- 答案解析 -->
+    <view class="answer-explanation" wx:if="{{showExplanation}}">
+      <text class="explanation-title">答案解析:</text>
+      <text class="explanation-content">{{currentExplanation}}</text>
+    </view>
+  </view>
+
+  <!-- 下一题按钮 -->
+  <button 
+    class="next-btn"
+    bindtap="nextQuestion"
+    wx:if="{{showNextButton && !gameCompleted}}"
+  >
+    下一题 ➔
+  </button>
+
+  <!-- 游戏完成界面 -->
+  <view class="game-complete" wx:if="{{gameCompleted}}">
+    <view class="completion-animation">
+      <text class="celebration-text">🎉 恭喜完成!</text>
+      <text class="final-score">最终得分: {{score}}分</text>
+      <text class="accuracy">正确率: {{accuracy}}%</text>
+      <text class="ranking">你的排名: 击败了全国{{ranking}}%的用户</text>
+      <!-- 奖牌展示 -->
+      <view class="medal-container">
+        <image 
+          src="{{medalImage}}" 
+          class="medal-image"
+          mode="aspectFit"
+        ></image>
+        <text class="medal-text">{{medalText}}</text>
+      </view>
+    </view>
+    <!-- 游戏统计 -->
+    <view class="game-stats">
+      <view class="stat-item">
+        <text class="stat-label">总题数:</text>
+        <text class="stat-value">{{questions.length}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">答对:</text>
+        <text class="stat-value correct-stat">{{correctCount}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">答错:</text>
+        <text class="stat-value incorrect-stat">{{incorrectCount}}</text>
+      </view>
+    </view>
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="restart-btn" bindtap="restartGame">再玩一次</button>
+      <button class="share-btn" bindtap="shareGame">分享成绩</button>
+      <button class="back-btn" bindtap="backToHome">返回首页</button>
+    </view>
+  </view>
 </view>

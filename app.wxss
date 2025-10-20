@@ -1,6 +1,109 @@
-/** 全局样式 **/
+/* 全局重置和基础样式 */
+/* 全局颜色变量定义 */
 page {
-  background-color: #fff;
-  color: #000;
-  font-family: Arial, sans-serif;
+  --primary-color: #8B4513;
+  --secondary-color: #C8A97E;
+  --bg-primary: linear-gradient(135deg, #F5E6D3, #FFF9F0);
+  --bg-secondary: #F5E6D3;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --text-primary: #5C3D2E;
+  --text-secondary: #8B4513;
+  --text-light: #A67C52;
+  --border-color: #E8D8C3;
+  --shadow-small: 0 2rpx 8rpx rgba(92, 61, 46, 0.1);
+  --shadow-medium: 0 4rpx 16rpx rgba(92, 61, 46, 0.15);
+  
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'KaiTi', 'SimSun', serif;
+  overflow-x: hidden;
+}
+
+/* 全局元素样式重置 */
+page, view, text, button, image, scroll-view, swiper, swiper-item {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 全局按钮样式 */
+button {
+  font-family: 'KaiTi', 'SimSun', serif;
+}
+
+/* 全局滚动条样式 */
+::-webkit-scrollbar {
+  width: 8rpx;
+  height: 8rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(200, 169, 126, 0.1);
+  border-radius: 4rpx;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8A97E;
+  border-radius: 4rpx;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B4513;
+}
+
+/* 全局动画定义 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15rpx); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 工具类 */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 加载动画 */
+.loading {
+  display: inline-block;
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid rgba(200, 169, 126, 0.3);
+  border-radius: 50%;
+  border-top-color: #8B4513;
+  animation: spin 1s ease-in-out infinite;
 }

@@ -1,0 +1,155 @@
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <text class="title">🗣️ 方言对话</text>
+    <text class="subtitle">与虚拟人一起学方言</text>
+  </view>
+
+  <!-- 顶部装饰 -->
+<view class="top-decoration"></view>
+
+<!-- 虚拟人展示区 -->
+  <view class="virtual-human-section">
+    <view class="virtual-human-container">
+      <image class="virtual-human-image animate-float" src="{{currentAvatar}}" mode="aspectFit"></image>
+      
+      <!-- 虚拟人说话气泡 - 使用纹5(1).png -->
+      <view class="speech-bubble" wx:if="{{showVirtualHumanSpeech}}">
+        <image class="bubble-image" src="/assets/images/纹5(1).png" mode="aspectFit"></image>
+        <text class="bubble-text">{{virtualHumanMessage}}</text>
+      </view>
+    </view>
+
+    <!-- 互动功能区 -->
+    <view class="interaction-zone">
+      <view class="interaction-item" bindtap="changeDialect">
+        <text class="iconfont icon-language"></text>
+        <text>方言选择</text>
+      </view>
+      <view class="interaction-item" bindtap="toggleRecord">
+        <text class="iconfont {{isRecording ? 'icon-stop' : 'icon-microphone'}}"></text>
+        <text>{{isRecording ? '停止录音' : '开始录音'}}</text>
+      </view>
+      <view class="interaction-item" bindtap="shareDialogue">
+        <text class="iconfont icon-share"></text>
+        <text>分享对话</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选项卡切换区域 -->
+  <view class="tab-container">
+    <view class="tab-buttons">
+      <view 
+        class="tab-button {{activeTab === 'chat' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="chat"
+      >
+        对话历史
+      </view>
+      <view 
+        class="tab-button {{activeTab === 'quickReply' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="quickReply"
+      >
+        快速对话
+      </view>
+    </view>
+
+    <!-- 选项卡内容区域 -->
+    <view class="tab-content">
+      <!-- 对话历史内容 -->
+      <view wx:if="{{activeTab === 'chat'}}" class="chat-history-container">
+        <scroll-view 
+          class="chat-messages" 
+          scroll-y="true" 
+          enable-flex="true"
+          scroll-into-view="message-{{messages.length}}"
+          scroll-with-animation="true"
+        >
+          <!-- 历史消息 -->
+          <view wx:for="{{messages}}" wx:key="id" id="message-{{item.id}}" class="message-wrapper {{item.sender === 'user' ? 'user-message' : 'system-message'}}">
+            <view class="avatar">
+              <image 
+                src="{{item.sender === 'user' ? '/assets/images/user-avatar.svg' : currentAvatar}}" 
+                mode="aspectFit"
+              ></image>
+            </view>
+            <view class="message-content">
+              <view class="message-bubble {{item.isDialect ? 'dialect-message' : ''}} {{item.sender === 'user' ? 'user-bubble' : 'system-bubble'}}">
+              <image class="bubble-image" src="/assets/images/纹5(1).png" mode="aspectFit"></image>
+              <text class="bubble-text">{{item.content}}</text>
+            </view>
+              <!-- 消息时间 -->
+              <text class="message-time">{{item.time}}</text>
+              <!-- 方言播放按钮 -->
+              <view class="message-actions" wx:if="{{item.isDialect && item.sender === 'system'}}">
+                <button 
+                  class="play-btn" 
+                  size="mini" 
+                  bindtap="playDialect"
+                  data-content="{{item.content}}"
+                >
+                  🔊 听方言
+                </button>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 快速对话内容 -->
+      <view wx:if="{{activeTab === 'quickReply'}}" class="quick-reply-container">
+        <view class="quick-reply-header">
+          <text class="quick-reply-title">快速回复</text>
+          <text class="quick-reply-subtitle">点击下方选项快速开始对话</text>
+        </view>
+        <view class="quick-replies">
+          <button 
+            wx:for="{{quickReplies}}" 
+            wx:key="index" 
+            wx:for-item="reply" 
+            class="quick-reply-btn" 
+            bindtap="quickReply" 
+            data-text="{{reply}}"
+          >
+            {{reply}}
+          </button>
+        </view>
+        <!-- 方言类型提示 -->
+        <view class="dialect-type-hint">
+          <text>当前方言: {{dialectType}}</text>
+          <text class="switch-tip">点击上方切换方言类型</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-wrapper">
+      <input 
+        class="input" 
+        value="{{inputValue}}" 
+        bindinput="onInput" 
+        bindconfirm="sendMessage"
+        placeholder="输入消息与虚拟人对话..."
+        placeholder-class="placeholder"
+      />
+      <button 
+        class="record-btn {{isRecording ? 'recording' : ''}}" 
+        bindtap="toggleRecord"
+        size="mini"
+      >
+        {{isRecording ? '⏹️' : '🎤'}}
+      </button>
+    </view>
+    <button 
+      class="send-btn" 
+      bindtap="sendMessage"
+      disabled="{{!inputValue}}"
+    >
+      发送
+    </button>
+  </view>
+</view>

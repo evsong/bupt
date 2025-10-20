@@ -1,60 +1,548 @@
-/* 页面容器 */
-.container {
+page {
+  background: linear-gradient(135deg, #E8D5B6 0%, #F0E0C5 100%);
+  font-family: "KaiTi", serif;
+  color: #4A2F19;
+  overflow-x: hidden;
+  padding-bottom: 60rpx;
+}
+
+/* 顶部装饰 */
+.top-decoration {
+  height: 8rpx;
+  background: linear-gradient(90deg, transparent, #8B4513, #C8A97E, #8B4513, transparent);
+  background-size: 200% auto;
+  background-repeat: repeat-x;
+  animation: gradientFlow 5s ease infinite;
   position: relative;
-  width: 100%;
-  height: 100vh;
-  background: linear-gradient(135deg, #FFD8A6, #FF6B6B);
 }
 
-/* 视频虚拟人 */
-.virtual-human {
-  width: 100%;
-  height: 70vh;
-  object-fit: cover;
-}
-
-/* 对话气泡 */
-.speech-bubble {
+/* 顶部装饰纹样 */
+.pattern-top-1 {
   position: absolute;
-  bottom: 30%;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 80%;
-  background: rgba(255,255,255,0.95);
-  padding: 20rpx 25rpx;
-  border-radius: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+  top: -100rpx;
+  left: 10%;
+  width: 200rpx;
+  height: 150rpx;
+  opacity: 0.6;
+  z-index: 1;
+  transform: rotate(-20deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.pattern-top-2 {
+  position: absolute;
+  top: -120rpx;
+  right: 10%;
+  width: 250rpx;
+  height: 180rpx;
+  opacity: 0.5;
+  z-index: 1;
+  transform: rotate(15deg);
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+
+
+/* 顶部虚拟人区域 */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx 20rpx;
+  position: relative;
+}
+
+/* 虚拟人区域纹样 */
+.pattern-hero-1 {
+  position: absolute;
+  top: 20%;
+  left: 20rpx;
+  width: 150rpx;
+  height: 150rpx;
+  opacity: 0.4;
+  z-index: 0;
+  transform: rotate(-45deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.pattern-hero-2 {
+  position: absolute;
+  bottom: 20%;
+  right: 20rpx;
+  width: 180rpx;
+  height: 180rpx;
+  opacity: 0.3;
+  z-index: 0;
+  transform: rotate(30deg);
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.virtual-human {
+  width: 320rpx;
+  height: 240rpx;
+  border-radius: 20rpx;
+  border: 8rpx solid #C8A97E;
+  box-shadow: 0 10rpx 30rpx rgba(92, 61, 46, 0.3);
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #F5E6D3, #FFF9F0);
+}
+
+.welcome-text {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #8B4513;
+  text-align: center;
+  margin-bottom: 10rpx;
+  letter-spacing: 4rpx;
+}
+
+.slogan {
   font-size: 28rpx;
-  color: #E86A33;
+  color: #8B5A2B;
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 10rpx;
+}
+
+/* 学习进度卡片 */
+.progress-card {
+  margin: 0 30rpx 40rpx;
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  border: 2rpx solid #C8A97E;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片纹样装饰 */
+.pattern-card {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* 卡片底部纹样装饰 */
+.pattern-card-bottom {
+  position: absolute;
+  bottom: -50rpx;
+  left: -20rpx;
+  width: 250rpx;
+  height: 200rpx;
+  opacity: 0.2;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+/* 进度卡片装饰 - 云纹边 */
+.progress-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10rpx;
+  height: 100%;
+  background: linear-gradient(to bottom, #8B4513, #C8A97E);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.progress-more {
+  font-size: 24rpx;
+  color: #C8A97E;
+}
+
+.progress-content {
+  display: flex;
+  justify-content: space-around;
+  gap: 20rpx;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  flex: 1;
+}
+
+.progress-number {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.progress-label {
+  font-size: 26rpx;
+  color: #8B5A2B;
   text-align: center;
 }
 
-/* 底部浮层 */
-.control-panel {
+/* 分区 */
+.section {
+  margin: 0 30rpx 50rpx;
+  position: relative;
+}
+
+/* 区域纹样装饰 */
+.pattern-section {
+  position: absolute;
+  bottom: -60rpx;
+  left: -40rpx;
+  width: 300rpx;
+  height: 250rpx;
+  opacity: 0.3;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+/* 今日推荐区域纹样 */
+.pattern-featured {
+  position: absolute;
+  top: -30rpx;
+  right: -20rpx;
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.3;
+  z-index: 0;
+  transform: rotate(15deg);
+}
+
+.section-title {
+  font-size: 40rpx;
+  margin-bottom: 25rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 3rpx solid #C8A97E;
+  font-weight: bold;
+  color: #8B4513;
+  position: relative;
+  display: inline-block;
+  font-family: 'KaiTi', 'SimSun', serif;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3rpx;
+  left: 0;
+  width: 80rpx;
+  height: 3rpx;
+  background: #8B4513;
+}
+
+/* 功能入口区 */
+.func-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+}
+
+/* 功能卡片 */
+.func-card {
+  background: linear-gradient(145deg, #F0E0C5, #E8D5B6);
+  border-radius: 24rpx;
+  padding: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(74, 47, 25, 0.15);
+  transition: all 0.3s ease;
+  border: 2rpx solid #C8A97E;
+}
+
+.func-card:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 5rpx 20rpx rgba(74, 47, 25, 0.2);
+  border-color: #8B4513;
+}
+
+/* 功能卡片内部 */
+.func-card-inner {
+  background: linear-gradient(145deg, #8B4513, #6E3A12);
+  color: #fff;
+  border-radius: 20rpx;
+  padding: 45rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  box-shadow: inset 0 4rpx 8rpx rgba(255, 255, 255, 0.15);
+}
+
+.func-card:active .func-card-inner {
+  background: linear-gradient(145deg, #6E3A12, #8B4513);
+  transform: scale(0.98);
+}
+
+.func-icon {
+  font-size: 64rpx;
+  margin-bottom: 15rpx;
+}
+
+.func-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  text-shadow: 1rpx 1rpx 3rpx rgba(0, 0, 0, 0.3);
+  letter-spacing: 2rpx;
+}
+
+/* 今日推荐 */
+.scroll-cards {
+  display: flex;
+  gap: 12rpx;
+  padding-bottom: 10rpx;
+  padding-left: 0;
+  padding-right: 15rpx;
+}
+
+.card {
+  width: 330rpx;
+  background: white;
+  border: 2rpx solid #C8A97E;
+  border-radius: 18rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-img {
+  width: 100%;
+  height: 220rpx;
+  border-radius: 18rpx 18rpx 0 0;
+}
+
+.card-content {
+  padding: 15rpx 18rpx 25rpx 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  background: linear-gradient(135deg, white, #F5E6D3);
+  flex: 1;
+}
+
+/* 为第2个和第3个卡片添加特定样式以填满留白 */
+.scroll-cards .card:nth-child(2) .card-content,
+.scroll-cards .card:nth-child(3) .card-content {
+  padding-bottom: 30rpx;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #5C3D2E;
+  line-height: 1.4;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #8C6D4E;
+  line-height: 1.4;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+/* 为卡片添加装饰元素填充底部空白 */
+.card::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 20rpx;
+  background: linear-gradient(to right, #C8A97E, #8B4513, #C8A97E);
   position: absolute;
   bottom: 0;
-  width: 100%;
-  padding: 20rpx;
-  background: rgba(255,255,255,0.85);
+  left: 0;
+  border-radius: 0 0 18rpx 18rpx;
+}
+
+.card {
+  position: relative;
+}
+
+.card-stats {
   display: flex;
-  justify-content: space-around;
-  box-shadow: 0 -4rpx 10rpx rgba(0,0,0,0.2);
-  border-top-left-radius: 20rpx;
-  border-top-right-radius: 20rpx;
+  gap: 15rpx;
+  margin-top: 5rpx;
 }
 
-button {
-  padding: 18rpx 30rpx;
+.stat {
+  font-size: 20rpx;
+  color: #C8A97E;
+}
+
+/* 方言学习小贴士 */
+.tip-section {
+  margin: 0 30rpx 60rpx;
+  padding: 25rpx;
+  background: white;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  border-left: 8rpx solid #8B4513;
+  border: 1rpx solid #C8A97E;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 小贴士区域纹样 */
+.pattern-tip {
+  position: absolute;
+  bottom: -30rpx;
+  right: -30rpx;
+  width: 180rpx;
+  height: 180rpx;
+  opacity: 0.2;
+  z-index: 0;
+  transform: rotate(-10deg);
+}
+
+.tip-section:active {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transform: translateY(-2rpx);
+}
+
+.tip-icon {
+  font-size: 36rpx;
+}
+
+.tip-text {
   font-size: 28rpx;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(45deg, #FFA94D, #FF6B6B);
-  border-radius: 25rpx;
-  box-shadow: 2rpx 4rpx 10rpx rgba(0,0,0,0.3);
-  transition: transform 0.2s, box-shadow 0.2s;
+  color: #5C3D2E;
+  line-height: 1.5;
+  flex: 1;
 }
 
-button:active {
-  transform: scale(0.95);
-  box-shadow: 1px 2rpx 6rpx rgba(0,0,0,0.2);
+/* 底部 */
+.footer {
+  text-align: center;
+  margin: 40rpx 0 20rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid #C8A97E;
+  position: relative;
+}
+
+/* 底部纹样装饰 */
+.pattern-footer-1 {
+  position: absolute;
+  top: -50rpx;
+  left: 10%;
+  width: 150rpx;
+  height: 100rpx;
+  opacity: 0.4;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+.pattern-footer-2 {
+  position: absolute;
+  top: -60rpx;
+  right: 10%;
+  width: 180rpx;
+  height: 120rpx;
+  opacity: 0.3;
+  z-index: 0;
+  transform: rotate(10deg);
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #8C6D4E;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.footer-subtext {
+  font-size: 22rpx;
+  color: #C8A97E;
+  font-style: italic;
+}
+
+/* 动画效果 */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 纹样通用动画效果 */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15rpx);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滚动条样式 */
+.scroll-cards::-webkit-scrollbar {
+  height: 8rpx;
+}
+
+.scroll-cards::-webkit-scrollbar-track {
+  background: rgba(200, 169, 126, 0.1);
+  border-radius: 4rpx;
+}
+
+.scroll-cards::-webkit-scrollbar-thumb {
+  background: #C8A97E;
+  border-radius: 4rpx;
+}
+
+.scroll-cards::-webkit-scrollbar-thumb:hover {
+  background: #8B4513;
 }

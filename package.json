@@ -1,0 +1,16 @@
+{
+  "name": "miniprogram-2",
+  "version": "1.0.0",
+  "description": "四川方言学习小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo '开发服务器启动中...' && pause"
+  },
+  "keywords": [
+    "miniprogram",
+    "dialect",
+    "chinese"
+  ],
+  "author": "",
+  "license": "ISC"
+}

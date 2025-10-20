@@ -1,0 +1,140 @@
+<view class="container">
+  <!-- 顶部装饰区 -->
+  <view class="top-decoration">
+    <view class="decoration-element decoration-left"></view>
+    <view class="decoration-element decoration-center"></view>
+    <view class="decoration-element decoration-right"></view>
+  </view>
+
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <text class="title">🏅 成就中心</text>
+    <text class="subtitle">记录你的方言学习之旅</text>
+  </view>
+
+  <!-- 成就统计概览 -->
+  <view class="stats-overview">
+    <view class="stat-item">
+      <text class="stat-number">{{totalAchievements}}</text>
+      <text class="stat-label">总成就数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{completedAchievements}}</text>
+      <text class="stat-label">已获得</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{progressPercentage}}%</text>
+      <text class="stat-label">完成进度</text>
+    </view>
+  </view>
+
+  <!-- 成就进度条 -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view 
+        class="progress-fill"
+        style="width: {{progressPercentage}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 成就分类标签 -->
+  <view class="category-tabs">
+    <view 
+      wx:for="{{categories}}"
+      wx:key="index"
+      class="category-tab {{activeCategory === item ? 'active' : ''}}"
+      bindtap="switchCategory"
+      data-category="{{item}}"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 成就解锁记录 -->
+  <view class="recent-unlocks" wx:if="{{recentUnlocks.length > 0}}">
+    <view class="section-title">
+      <text>最近解锁</text>
+      <view class="title-decoration"></view>
+    </view>
+    <view class="unlock-timeline">
+      <block wx:for="{{recentUnlocks}}" wx:key="id">
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <text class="timeline-title">{{item.title}}</text>
+            <text class="timeline-date">{{item.date}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 成就列表 -->
+  <view class="achievements-list">
+    <block wx:for="{{filteredAchievements}}" wx:key="id">
+      <view class="achievement-item {{item.completed ? 'completed' : 'locked'}}" bindtap="showAchievementDetail" data-id="{{item.id}}">
+        <!-- 成就图标 -->
+        <view class="achievement-icon">
+          <image 
+            src="{{item.completed ? item.icon : '/assets/images/locked.png'}}"
+            mode="aspectFit"
+          ></image>
+        </view>
+        
+        <!-- 成就信息 -->
+        <view class="achievement-info">
+          <view class="info-top">
+            <text class="achievement-title">{{item.title}}</text>
+          </view>
+          <text class="achievement-desc">{{item.description}}</text>
+          <view class="achievement-progress" wx:if="{{item.progress && !item.completed}}">
+            <text class="progress-text">{{item.progress.current}}/{{item.progress.target}}</text>
+          </view>
+          <!-- 获得时间 -->
+          <text class="achievement-date" wx:if="{{item.completed}}">获得时间: {{item.date}}</text>
+        </view>
+        
+        <!-- 成就奖励 -->
+        <view class="achievement-reward" wx:if="{{item.reward && item.completed}}">
+          <text class="reward-text">+{{item.reward}} 积分</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 成就详情弹窗 -->
+  <view class="modal" wx:if="{{showDetail}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="detail-title">{{selectedAchievement.title}}</text>
+        <view class="close-btn" bindtap="closeDetail">✕</view>
+      </view>
+      <view class="modal-body">
+        <view class="detail-icon">
+          <image 
+            src="{{selectedAchievement.completed ? selectedAchievement.icon : '/assets/images/locked.png'}}"
+            mode="aspectFit"
+          ></image>
+        </view>
+        <text class="detail-desc">{{selectedAchievement.description}}</text>
+        <view class="detail-progress" wx:if="{{selectedAchievement.progress}}">
+          <text class="progress-text">进度: {{selectedAchievement.progress.current}}/{{selectedAchievement.progress.target}}</text>
+          <view class="progress-bar small">
+            <view 
+              class="progress-fill"
+              style="width: {{selectedAchievement.progress.current / selectedAchievement.progress.target * 100}}"
+            ></view>
+          </view>
+        </view>
+        <view class="detail-reward" wx:if="{{selectedAchievement.reward}}">
+          <text class="reward-title">奖励:</text>
+          <text class="reward-value">+{{selectedAchievement.reward}} 积分</text>
+        </view>
+        <text class="detail-date" wx:if="{{selectedAchievement.completed}}">获得时间: {{selectedAchievement.date}}</text>
+        <text class="detail-unlock" wx:if="{{!selectedAchievement.completed}}">继续努力，解锁这个成就吧！</text>
+      </view>
+      <button class="modal-close-btn" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+</view>

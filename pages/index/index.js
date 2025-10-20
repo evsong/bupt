@@ -1,51 +1,50 @@
 Page({
-  data: {
-    speechText: "你好，我是方言互动虚拟人~",
-    ttsUrl: "" // 后续填讯飞 TTS 返回的音频 URL
-  },
-
-  onLoad() {
-    this.recorder = wx.getRecorderManager()
-    this.innerAudioContext = wx.createInnerAudioContext()
-  },
-
-  startRecord() {
-    this.recorder.start({ format: "mp3" })
-    wx.showToast({ title: "录音中...", icon: "none" })
-  },
-
-  stopRecord() {
-    this.recorder.stop()
-    this.recorder.onStop((res) => {
-      wx.showToast({ title: "录音完成", icon: "success" })
-
-      // 模拟用户输入
-      const userText = "我说了一句话（模拟）"
-      this.setData({ speechText: userText })
-
-      // 模拟虚拟人回应
-      setTimeout(() => {
-        const botText = "收到啦！我用方言回复你~"
-        this.setData({ speechText: botText })
-        this.playVoice()
-      }, 800)
-    })
-  },
-
-  playVoice() {
-    if (!this.data.ttsUrl) {
-      wx.showToast({ title: "请先配置 TTS 音频", icon: "none" })
-      return
-    }
-    this.innerAudioContext.src = this.data.ttsUrl
-    this.innerAudioContext.play()
-  },
-
   goGame() {
-    wx.navigateTo({ url: "/pages/game/game" })
+    wx.navigateTo({ url: "/pages/game-entry/game-entry" })
   },
 
   goStory() {
     wx.navigateTo({ url: "/pages/story/story" })
+  },
+
+  goDialogue() {
+    wx.navigateTo({ url: "/pages/dialogue/dialogue" })
+  },
+
+  // 跳转到成就中心页面
+  goAchievement() {
+    wx.navigateTo({ url: "/pages/achievement/achievement" })
+  },
+
+  data: {
+    isRecording: false // 录音状态标记，默认未录制
+  },
+
+  /**
+   * 切换录音状态
+   * 点击按钮时触发，切换isRecording的值
+   * 同时显示对应的提示信息
+   */
+  toggleRecord() {
+    // 切换录音状态（取反）
+    const newState = !this.data.isRecording;
+    this.setData({
+      isRecording: newState
+    });
+
+    // 根据新状态显示不同的提示信息
+    const toastText = newState ? "正在录制..." : "已停止录制";
+    wx.showToast({
+      title: toastText,
+      icon: "none", // 不显示图标，只显示文字
+      duration: 1500 // 提示显示时间1.5秒
+    });
+  },
+
+  // 页面卸载时清理资源
+  onUnload() {
+    // 清理完成
   }
+
 })
+

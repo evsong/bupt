@@ -1,18 +1,140 @@
-<view class="container">
-  <!-- 1. 虚拟人播放 -->
-  <video class="virtual-human" src="/assets/virtual_human.mp4" autoplay loop muted></video>
-
-  <!-- 2. 对话气泡 -->
-  <view class="speech-bubble" wx:if="{{speechText}}">
-    <text>{{speechText}}</text>
+<view class="container fade-in">
+  <!-- 顶部装饰 -->
+  <view class="top-decoration">
+    <image class="pattern-top-1" src="/assets/images/纹2.png" mode="aspectFit"></image>
+    <image class="pattern-top-2" src="/assets/images/纹4.png" mode="aspectFit"></image>
   </view>
 
-  <!-- 3. 功能浮层 -->
-  <view class="control-panel">
-    <button bindtap="startRecord">🎤 录音</button>
-    <button bindtap="stopRecord">🛑 停止</button>
-    <button bindtap="playVoice">▶ 播放虚拟人</button>
-    <button bindtap="goGame">🎮 小游戏</button>
-    <button bindtap="goStory">📖 方言故事</button>
+  <!-- 顶部虚拟人 -->
+  <view class="hero">
+    <!-- 装饰云纹 -->
+    <view class="header-decoration"></view>
+    <image class="pattern-hero-1" src="/assets/images/纹3.png" mode="aspectFit"></image>
+    <image class="pattern-hero-2" src="/assets/images/纹4.png" mode="aspectFit"></image>
+    
+    <image 
+      class="virtual-human animate-float"
+      src="/assets/images/封面.gif"
+      mode="aspectFit"
+    ></image>
+    
+    <!-- 头像边框装饰 -->
+    <view class="avatar-border-decoration"></view>
+    
+    <view class="welcome-text">欢迎来到「方言互动·国风传承」</view>
+    <view class="slogan">用科技传承千年语言文化</view>
+  </view>
+
+  <!-- 学习进度卡片 -->
+  <view class="progress-card">
+    <image class="pattern-card" src="/assets/images/纹2.png" mode="aspectFit"></image>
+    <image class="pattern-card-bottom" src="/assets/images/纹4.png" mode="aspectFit"></image>
+    <view class="progress-header">
+      <text class="progress-title">📊 学习进度</text>
+      <text class="progress-more" bindtap="goAchievement">查看详情 ➔</text>
+    </view>
+    <view class="progress-content">
+      <view class="progress-item">
+        <text class="progress-number">50%</text>
+        <text class="progress-label">学习完成度</text>
+      </view>
+      <view class="progress-item">
+        <text class="progress-number">12</text>
+        <text class="progress-label">已学方言词</text>
+      </view>
+      <view class="progress-item">
+        <text class="progress-number">7/14</text>
+        <text class="progress-label">成就解锁</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口区 -->
+  <view class="section slide-up">
+    <image class="pattern-section" src="/assets/images/纹3.png" mode="aspectFit"></image>
+    <text class="section-title">探索功能</text>
+    <view class="func-grid">
+      <view class="func-card" bindtap="goDialogue" hover-class="card-hover">
+        <view class="func-card-inner">
+          <text class="func-icon">🗣️</text>
+          <text class="func-text">方言对话</text>
+        </view>
+      </view>
+      <view class="func-card" bindtap="goGame" hover-class="card-hover">
+        <view class="func-card-inner">
+          <text class="func-icon">🎮</text>
+          <text class="func-text">小游戏</text>
+        </view>
+      </view>
+      <view class="func-card" bindtap="goStory" hover-class="card-hover">
+        <view class="func-card-inner">
+          <text class="func-icon">📖</text>
+          <text class="func-text">故事空间</text>
+        </view>
+      </view>
+      <view class="func-card" bindtap="goAchievement" hover-class="card-hover">
+        <view class="func-card-inner">
+          <text class="func-icon">🏅</text>
+          <text class="func-text">成就中心</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日推荐 -->
+  <view class="section slide-up" style="animation-delay: 0.2s">
+    <image class="pattern-featured" src="/assets/images/纹3.png" mode="aspectFit"></image>
+    <text class="section-title">今日精选</text>
+    <scroll-view scroll-x="true" class="scroll-cards" enable-flex>
+      <view class="card animate-slide-up" bindtap="goStory" hover-class="card-hover">
+        <image src="/assets/images/p1.jpg" class="card-img"></image>
+        <view class="card-content">
+          <text class="card-title">《巴蜀传说》方言故事</text>
+          <text class="card-desc">探索四川方言背后的文化故事</text>
+          <view class="card-stats">
+            <text class="stat">🔥 2.3k人学习</text>
+            <text class="stat">⭐ 4.8分</text>
+          </view>
+        </view>
+      </view>
+      <view class="card animate-slide-up" bindtap="goGame" hover-class="card-hover" style="animation-delay: 0.2s">
+        <image src="/assets/images/p2.jpg" class="card-img"></image>
+        <view class="card-content">
+          <text class="card-title">方言快问快答</text>
+          <text class="card-desc">测试你的方言知识储备</text>
+          <view class="card-stats">
+            <text class="stat">🎮 1.8k人参与</text>
+            <text class="stat">🏆 新手挑战</text>
+          </view>
+        </view>
+      </view>
+      <view class="card animate-slide-up" bindtap="goDialogue" hover-class="card-hover" style="animation-delay: 0.4s">
+        <image src="/assets/images/p3.jpg" class="card-img"></image>
+        <view class="card-content">
+          <text class="card-title">广东话入门</text>
+          <text class="card-desc">从零开始学习广东话日常用语</text>
+          <view class="card-stats">
+            <text class="stat">🗣️ 3.5k人学习</text>
+            <text class="stat">🚀 热门课程</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 方言学习小贴士 -->
+  <view class="tip-section slide-up" style="animation-delay: 0.4s">
+    <image class="pattern-tip" src="/assets/images/纹4.png" mode="aspectFit"></image>
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">每日学习10分钟，30天掌握一种方言的基本交流能力！</text>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer">
+    <image class="pattern-footer-1" src="/assets/images/纹2.png" mode="aspectFit"></image>
+    <image class="pattern-footer-2" src="/assets/images/纹3.png" mode="aspectFit"></image>
+    <text class="footer-text">© 2025 方言互动 · 国风传承</text>
+    <text class="footer-subtext">保护方言，传承文化</text>
   </view>
 </view>
+

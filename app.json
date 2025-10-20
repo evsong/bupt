@@ -1,8 +1,12 @@
 {
   "pages": [
+    "pages/splash/splash",
     "pages/index/index",
+    "pages/dialogue/dialogue",
     "pages/game/game",
-    "pages/story/story"
+    "pages/story/story",
+    "pages/achievement/achievement",
+    "pages/game-entry/game-entry"
   ],
   "window": {
     "navigationBarTitleText": "方言互动"

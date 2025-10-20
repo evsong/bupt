@@ -1,0 +1,6 @@
+<!-- 全屏背景图片，点击跳转到首页 -->
+<view class="splash-container" bindtap="goToIndex">
+  <image class="background-image" src="/assets/images/背景.jpg" mode="aspectFill"></image>
+  <!-- 可以添加一些提示文字 -->
+  <view class="tap-hint">点击进入首页</view>
+</view>

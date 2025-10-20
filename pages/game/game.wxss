@@ -1,37 +1,711 @@
+/* 主题变量 */
+:root {
+  --primary-color: #8c6d4e;
+  --secondary-color: #a38767;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --bg-primary: #f9f4e8;
+  --bg-card: #ffffff;
+  --border-color: #d4b992;
+  --shadow-small: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
 .container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 40rpx;
-  background-color: #FFF8F0;
+  padding: 30rpx;
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  font-family: 'KaiTi', 'STKaiti', serif;
 }
 
-.title {
-  font-size: 42rpx;
-  color: #FF6B6B;
+/* 游戏标题区域 */
+.game-header {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: var(--shadow-medium);
+  border: 1rpx solid var(--border-color);
+}
+
+/* 游戏模式切换区域 */
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.mode-btn {
+  padding: 15rpx 30rpx;
+  border-radius: 25rpx;
+  font-size: 28rpx;
+  transition: all 0.3s ease;
+  border: 2rpx solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--primary-color);
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-medium);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.game-title {
+  font-size: 44rpx;
   font-weight: bold;
+  color: var(--primary-color);
+  letter-spacing: 4rpx;
+}
+
+.score {
+  font-size: 32rpx;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.game-subtitle {
+  font-size: 28rpx;
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+/* 进度条 */
+.progress-container {
+  margin-top: 10rpx;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: var(--secondary-color);
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20rpx;
+  background-color: rgba(200, 169, 126, 0.2);
+  border-radius: 10rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(200, 169, 126, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  transition: width 0.5s ease;
+}
+
+/* 方言小贴士 */
+.dialect-tip {
+  display: flex;
+  align-items: center;
+  background-color: #fff8e1;
+  border-left: 10rpx solid #ffb74d;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  margin-bottom: 30rpx;
+  border: 1rpx solid rgba(255, 183, 77, 0.3);
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+  color: #ffb74d;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #795548;
+  flex: 1;
+  line-height: 1.5;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 题目区域 */
+.question-section {
   margin-bottom: 30rpx;
 }
 
-button {
-  margin: 12rpx;
-  padding: 16rpx 32rpx;
+/* 发音测评模式样式 */
+.speech-quiz {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
   border-radius: 20rpx;
-  background: linear-gradient(45deg, #FFA94D, #FF6B6B);
-  color: #fff;
-  font-size: 30rpx;
-  font-weight: bold;
-  box-shadow: 2rpx 2rpx 6rpx rgba(0,0,0,0.3);
-  transition: transform 0.2s;
+  padding: 40rpx;
+  box-shadow: var(--shadow-medium);
+  border: 1rpx solid var(--border-color);
 }
 
-button:active {
+/* 测评进度显示 */
+.speech-progress {
+  font-size: 28rpx;
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+/* 方言短语朗读区 */
+.speech-phrase {
+  font-size: 40rpx;
+  color: var(--text-primary);
+  text-align: center;
+  padding: 40rpx 20rpx;
+  background-color: #fff8e1;
+  border-radius: 15rpx;
+  margin-bottom: 30rpx;
+  line-height: 1.6;
+  min-height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed #ffb74d;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 2rpx;
+}
+
+/* 参考发音按钮 */
+.reference-audio-btn {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  color: white;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+  border: 1rpx solid rgba(76, 175, 80, 0.3);
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.reference-audio-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 6rpx rgba(76, 175, 80, 0.2);
+}
+
+.reference-audio-icon {
+  margin-right: 10rpx;
+  font-size: 36rpx;
+}
+
+/* 录音控制区 */
+.recording-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.recording-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #f44336;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  box-shadow: 0 6rpx 20rpx rgba(244, 67, 54, 0.4);
+  transition: all 0.3s ease;
+  border: 1rpx solid rgba(244, 67, 54, 0.5);
+}
+
+.recording-btn:active {
   transform: scale(0.95);
+  box-shadow: 0 3rpx 10rpx rgba(244, 67, 54, 0.3);
+}
+
+.recording-btn.recording {
+  background-color: #ff5722;
+  animation: pulse 1.5s infinite;
+}
+
+.recording-timer {
+  font-size: 28rpx;
+  color: var(--secondary-color);
+  font-weight: bold;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.recording-hint {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 10rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 测评结果反馈 */
+.speech-result {
+  margin-top: 30rpx;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: 1rpx solid rgba(76, 175, 80, 0.3);
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.speech-result.good {
+  background-color: #e8f5e9;
+  color: #4caf50;
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.speech-result.fair {
+  background-color: #fff8e1;
+  color: #ff9800;
+  border-color: rgba(255, 152, 0, 0.3);
+}
+
+.speech-result.poor {
+  background-color: #ffebee;
+  color: #f44336;
+  border-color: rgba(244, 67, 54, 0.3);
+}
+
+.speech-score {
+  font-size: 48rpx;
+  margin: 10rpx 0;
+  color: var(--primary-color);
+  font-weight: bold;
+  letter-spacing: 2rpx;
+}
+
+/* 正在测评提示 */
+.evaluating-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background-color: #e3f2fd;
+  border-radius: 15rpx;
+  margin-top: 30rpx;
+  border: 1rpx solid rgba(33, 150, 243, 0.3);
+}
+
+.evaluating-spinner {
+  font-size: 60rpx;
+  animation: spin 1s linear infinite;
+  color: #2196f3;
+  margin-bottom: 20rpx;
+}
+
+.evaluating-text {
+  font-size: 32rpx;
+  color: #2196f3;
+  font-weight: bold;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.question-number {
+  font-size: 28rpx;
+  color: var(--secondary-color);
+  margin-bottom: 15rpx;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 题目盒子 */
+.question-box {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+  border: 1rpx solid var(--border-color);
+}
+
+.question-box.correct {
+  border: 4rpx solid #4caf50;
+  background-color: #e8f5e9;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.2);
+}
+
+.question-box.incorrect {
+  border: 4rpx solid #f44336;
+  background-color: #ffebee;
+  box-shadow: 0 4rpx 16rpx rgba(244, 67, 54, 0.2);
+}
+
+.question-text {
+  font-size: 36rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 1rpx;
+}
+
+/* 语音按钮 */
+.audio-hint-btn {
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 24rpx;
+  border-radius: 15rpx;
+  padding: 15rpx 25rpx;
+  margin-top: 20rpx;
+  transition: all 0.3s ease;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  border: 1rpx solid rgba(140, 109, 78, 0.5);
+}
+
+.audio-hint-btn:active {
+  background-color: var(--secondary-color);
+  transform: translateY(2rpx);
+}
+
+/* 选项区域 */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-container {
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.option-container:active {
+  transform: scale(0.98);
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 2rpx solid var(--border-color);
+  border-radius: 15rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  color: var(--text-primary);
+  text-align: left;
+  transition: all 0.3s ease;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.option-btn text {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  text-shadow: 0 0 1rpx rgba(0, 0, 0, 0.1);
+}
+
+.option-btn:active {
+  background-color: var(--bg-primary);
+}
+
+.option-btn:hover {
+  border-color: var(--secondary-color);
+  box-shadow: 0 2rpx 8rpx rgba(200, 169, 126, 0.2);
+}
+
+.option-btn[disabled] {
+  opacity: 1;
+}
+
+.option-letter {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-right: 15rpx;
+  min-width: 40rpx;
+}
+
+/* 选项选择效果 */
+.option-btn.selected-correct {
+  background-color: #e8f5e9;
+  border-color: #4caf50;
+  color: var(--text-primary);
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.2);
+}
+
+.option-btn.selected-incorrect {
+  background-color: #ffebee;
+  border-color: #f44336;
+  color: var(--text-primary);
+  box-shadow: 0 2rpx 8rpx rgba(244, 67, 54, 0.2);
+}
+
+.option-result {
+  position: absolute;
+  right: 30rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.correct-hint {
+  position: absolute;
+  right: 30rpx;
+  font-size: 24rpx;
+  color: #4caf50;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 答题结果反馈 */
+.feedback-section {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin: 30rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid var(--border-color);
 }
 
 .result {
-  margin-top: 20rpx;
+  text-align: center;
   font-size: 32rpx;
-  color: #E86A33;
+  padding: 20rpx;
+  border-radius: 15rpx;
   font-weight: bold;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.result.correct {
+  color: #4caf50;
+  background-color: #e8f5e9;
+  border: 1rpx solid rgba(76, 175, 80, 0.3);
+}
+
+.result.incorrect {
+  color: #f44336;
+  background-color: #ffebee;
+  border: 1rpx solid rgba(244, 67, 54, 0.3);
+}
+
+/* 答案解析 */
+.answer-explanation {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--border-color);
+}
+
+.explanation-title {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 1rpx;
+}
+
+.explanation-content {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 下一题按钮 */
+.next-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  font-size: 32rpx;
+  margin-top: 30rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+  border: 1rpx solid rgba(140, 109, 78, 0.5);
+  letter-spacing: 2rpx;
+}
+
+.next-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 6rpx rgba(140, 109, 78, 0.2);
+}
+
+/* 游戏完成界面 */
+.game-complete {
+  text-align: center;
+  padding: 40rpx;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+  border-radius: 20rpx;
+  box-shadow: var(--shadow-medium);
+  border: 1rpx solid var(--border-color);
+}
+
+.completion-animation {
+  margin-bottom: 30rpx;
+}
+
+.celebration-text {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 20rpx;
+  display: block;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 4rpx;
+}
+
+.final-score {
+  font-size: 36rpx;
+  color: #4caf50;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  display: block;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.accuracy, .ranking {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 10rpx;
+  display: block;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 奖牌展示 */
+.medal-container {
+  margin: 30rpx 0;
+}
+
+.medal-image {
+  width: 180rpx;
+  height: 180rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  box-shadow: 0 0 20rpx rgba(255, 215, 0, 0.6);
+  border: 2rpx solid rgba(255, 215, 0, 0.3);
+}
+
+.medal-text {
+  font-size: 32rpx;
+  color: var(--primary-color);
+  font-weight: bold;
+  margin-top: 15rpx;
+  display: block;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 2rpx;
+}
+
+/* 游戏统计 */
+.game-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 30rpx 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15rpx 25rpx;
+  border-radius: 15rpx;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1rpx solid var(--border-color);
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: var(--secondary-color);
+  margin-bottom: 5rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.correct-stat {
+  color: #4caf50;
+}
+
+.incorrect-stat {
+  color: #f44336;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.restart-btn, .share-btn, .back-btn {
+  border-radius: 15rpx;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  transition: all 0.3s ease;
+  letter-spacing: 2rpx;
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  box-shadow: var(--shadow-medium);
+  border: 1rpx solid rgba(140, 109, 78, 0.5);
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  color: white;
+  box-shadow: var(--shadow-medium);
+  border: 1rpx solid rgba(76, 175, 80, 0.5);
+}
+
+.back-btn {
+  background-color: var(--bg-card);
+  color: var(--primary-color);
+  border: 2rpx solid var(--border-color);
+}
+
+.restart-btn:active, .share-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:active {
+  background-color: var(--bg-primary);
+  transform: translateY(2rpx);
+}
+
+/* 动画 */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20rpx rgba(255, 87, 34, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
